@@ -1697,16 +1697,24 @@
             adminAuthError.style.display = 'none';
         }
 
+        const ADMIN_UID = 'WfbdTP9poDTP3sSDTFHn0qW7tva2';
+
         onAuthStateChanged(auth, (user) => {
             if (user) {
-                // User is signed in, hide login modal and show admin content
-                adminAuthModal.style.display = 'none';
-                adminContent.style.display = 'block';
-                adminContentWrapper.classList.remove('blur-overlay');
+                if (user.uid === ADMIN_UID) {
+                    // User is signed in, hide login modal and show admin content
+                    adminAuthModal.style.display = 'none';
+                    adminContent.style.display = 'block';
+                    adminContentWrapper.classList.remove('blur-overlay');
 
-                        // Trigger initial stats fetch if on today-orders
-        if (window.location.hash === '#today-orders') {
-            // No dashboard stats needed
+                            // Trigger initial stats fetch if on today-orders
+            if (window.location.hash === '#today-orders') {
+                // No dashboard stats needed
+                    }
+                } else {
+                    // Logged in user is not an admin
+                    showAdminAuthError("Access denied: You do not have admin permissions.");
+                    signOut(auth);
                 }
             } else {
                 // User is signed out, show login modal and hide admin content
